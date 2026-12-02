@@ -97,7 +97,7 @@
   --tl-comp-control-thumb-bg:         var(--tl-sys-color-on-primary);
   --tl-comp-control-border:           var(--tl-sys-color-outline);
   --tl-comp-control-radius:           var(--tl-sys-shape-control);
-  --tl-comp-checkbox-size:            var(--tl-sys-space-md);
+  --tl-comp-checkbox-size:            var(--tl-sys-density-padding-x-lg);
   --tl-comp-radio-size:               var(--tl-sys-space-md);
   --tl-comp-switch-width:             var(--tl-sys-space-xl);
   --tl-comp-switch-height:            var(--tl-sys-space-lg);

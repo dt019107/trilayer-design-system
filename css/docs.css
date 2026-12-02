@@ -662,10 +662,12 @@
   flex-direction: column;
   justify-content: flex-end;
   padding: var(--tl-sys-space-2xs) var(--tl-sys-space-xs);
+  border: none;
+  text-align: left;
   font-family: var(--tl-sys-font-family-code);
-  font-size: 10px;
+  font-size: 12px;
   cursor: pointer;
-  transition: transform var(--tl-sys-motion-duration-quick) ease, box-shadow var(--tl-sys-motion-duration-quick) ease;
+  transition: box-shadow var(--tl-sys-motion-duration-quick) ease;
   user-select: none;
 }
 
@@ -724,6 +726,7 @@
 @media (min-width: 768px) {
   .tl-component-grid {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
     gap: var(--tl-sys-space-xl);
   }
 }
@@ -741,11 +744,11 @@
 }
 
 .tl-component-card-title {
-  font-size: var(--tl-sys-typescale-label-caps-size);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  color: var(--tl-sys-color-on-surface-muted);
+  font-size: var(--tl-sys-typescale-body-small-size);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+  color: var(--tl-sys-color-on-surface);
   margin-bottom: var(--tl-sys-space-2xs);
 }
 

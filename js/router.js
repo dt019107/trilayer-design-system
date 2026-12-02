@@ -356,7 +356,13 @@ export class Router {
               Select a brand seed color to recalculate the 12-step perceptual ramp and trace token derivation live across the interface.
             </p>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <input type="color" id="hero-color-picker" value="#5B5BD6" style="width: 44px; height: 44px; min-width: 44px; min-height: 44px; border: none; border-radius: var(--tl-sys-shape-xs); cursor: pointer; background: transparent;" oninput="window.__onSeedChange(this.value)" aria-label="Brand Seed Color Picker">
+              <label for="hero-color-picker" class="tl-btn tl-btn--outline tl-btn--sm" style="cursor: pointer; gap: 6px;" title="Choose custom seed color">
+                <input type="color" id="hero-color-picker" value="#5B5BD6" style="width: 18px; height: 18px; padding: 0; border: 1px solid var(--tl-sys-color-outline); border-radius: var(--tl-sys-shape-xs); cursor: pointer; background: transparent;" oninput="window.__onSeedChange(this.value)" aria-label="Custom seed color">
+                <span>Custom</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+                </svg>
+              </label>
               <button class="tl-chip" onclick="window.__onSeedChange('#5B5BD6')"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #5B5BD6;"></span> Indigo</button>
               <button class="tl-chip" onclick="window.__onSeedChange('#059669')"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #059669;"></span> Emerald</button>
               <button class="tl-chip" onclick="window.__onSeedChange('#E11D48')"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #E11D48;"></span> Crimson</button>
@@ -367,11 +373,11 @@ export class Router {
             
             <!-- 3-Tier Trace Chain -->
             <div style="background: var(--tl-sys-color-surface-container-high); border: 1px solid var(--tl-sys-color-outline); border-radius: var(--tl-sys-shape-control); padding: 12px; margin-top: 4px;">
-              <div style="font-size: 12px; font-weight: 600; color: var(--tl-sys-color-on-surface); margin-bottom: 8px;">Token resolution chain</div>
-              <div style="font-family: var(--tl-sys-font-family-code); font-size: 11px; display: flex; flex-direction: column; gap: 6px;">
-                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-muted);">Layer 1 Primitive:</span><span style="color: var(--tl-sys-color-link);">--tl-ref-color-indigo-600</span></div>
-                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-muted);">Layer 2 Semantic:</span><span style="color: var(--tl-sys-color-success);">--tl-sys-color-primary</span></div>
-                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-muted);">Layer 3 Component:</span><span style="color: var(--tl-sys-color-primary);">--tl-comp-button-primary-bg</span></div>
+              <div style="font-size: var(--tl-sys-typescale-body-small-size); font-weight: 600; color: var(--tl-sys-color-on-surface); margin-bottom: 8px;">Token resolution chain</div>
+              <div style="font-family: var(--tl-sys-font-family-code); font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 1 Primitive:</span><span style="color: var(--tl-sys-color-on-surface);">--tl-ref-color-indigo-600</span></div>
+                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 2 Semantic:</span><span style="color: var(--tl-sys-color-on-surface);">--tl-sys-color-primary</span></div>
+                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 3 Component:</span><span style="color: var(--tl-sys-color-link);">--tl-comp-button-primary-bg</span></div>
               </div>
             </div>
           </div>
@@ -388,11 +394,11 @@ export class Router {
               <button class="tl-btn tl-btn--outline tl-btn--md" onclick="Toast.show({ message: 'Outline button active.', type: 'info' })">Outline</button>
             </div>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-              <label class="tl-switch" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-                <input type="checkbox" checked style="accent-color: var(--tl-sys-color-primary);" aria-label="Auto Sync Toggle">
-                <span style="font-size: 13px; color: var(--tl-sys-color-on-surface);">Auto Sync</span>
+              <label class="tl-checkbox-label" style="min-height: 44px; padding-right: var(--tl-sys-space-xs);">
+                <input type="checkbox" class="tl-checkbox-input" checked>
+                <span>Auto Sync</span>
               </label>
-              <span class="tl-chip" style="pointer-events: none;">DTCG Compliant</span>
+              <span class="tl-badge tl-badge--neutral">DTCG Compliant</span>
             </div>
             <div style="font-size: 12px; color: var(--tl-sys-color-on-surface-muted); line-height: 1.4; border-top: 1px solid var(--tl-sys-color-outline-variant); padding-top: 10px;">
               Controls bind to Layer 3 tokens, which inherit semantic roles and primitive values. Contrast ratios update dynamically.
@@ -479,12 +485,12 @@ export class Router {
         </div>
 
         <div class="tl-artboard-body">
-          ${colorFamilies.map(fam => `
-            <div class="tl-swatch-row">
-              <div class="tl-swatch-row-header">
-                <strong style="font-size: 13px; color: var(--tl-sys-color-on-surface);">${fam.name}</strong>
-                <span style="font-size: 11px; font-family: var(--tl-sys-font-family-code); color: var(--tl-sys-color-on-surface-muted);">11 Steps</span>
-              </div>
+          ${colorFamilies.map((fam, idx) => `
+            <details class="tl-swatch-row" ${idx < 2 ? "open" : ""}>
+              <summary class="tl-swatch-row-header" style="cursor: pointer; padding: 6px 0;">
+                <strong style="font-size: var(--tl-sys-typescale-body-small-size); color: var(--tl-sys-color-on-surface);">${fam.name}</strong>
+                <span style="font-size: 12px; font-family: var(--tl-sys-font-family-code); color: var(--tl-sys-color-on-surface-variant);">11 Steps &bull; Toggle</span>
+              </summary>
               <div class="tl-swatch-strip">
                 ${fam.swatches.map(s => {
                   const step = s.name.split("-").pop();
@@ -492,16 +498,17 @@ export class Router {
                   const whiteRatio = ColorEngine.getContrastRatio("#FFFFFF", s.hex);
                   const txtColor = darkRatio >= whiteRatio ? "#000000" : "#FFFFFF";
                   return `
-                    <div class="tl-swatch-item" style="background-color: ${s.hex}; color: ${txtColor};"
+                    <button type="button" class="tl-swatch-item" style="background-color: ${s.hex}; color: ${txtColor};"
                          onclick="copyToClipboard('${s.name}', '${s.name} (${s.hex})')"
-                         title="Click to copy ${s.name} (${s.hex})">
-                      <span style="font-weight: 700; opacity: 0.95;">${step}</span>
-                      <span style="font-size: 9px; opacity: 0.8;">${s.hex}</span>
-                    </div>
+                         title="Click to copy ${s.name} (${s.hex})"
+                         aria-label="Copy ${s.name} ${s.hex}">
+                      <span style="font-weight: 700;">${step}</span>
+                      <span style="font-size: 12px;">${s.hex}</span>
+                    </button>
                   `;
                 }).join("")}
               </div>
-            </div>
+            </details>
           `).join("")}
 
           <!-- Semantic Roles Overview Swatch Card -->
@@ -729,8 +736,8 @@ export class Router {
               <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
                 ${elevationScale.slice(0, 4).map(el => `
                   <div class="tl-card" style="padding: 14px; box-shadow: var(${el.token}); background: var(--tl-sys-color-surface); text-align: center;">
-                    <strong style="font-size: 13px; display: block;">${el.level}</strong>
-                    <span style="font-size: 10px; color: var(--tl-sys-color-on-surface-muted);">${el.role}</span>
+                    <strong style="font-size: var(--tl-sys-typescale-body-small-size); display: block;">${el.level}</strong>
+                    <span style="font-size: 12px; line-height: 1.4; color: var(--tl-sys-color-on-surface-variant);">${el.role}</span>
                   </div>
                 `).join("")}
               </div>
@@ -783,13 +790,13 @@ export class Router {
 
               <!-- States & Icons Row -->
               <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding-top: 12px; border-top: 1px solid var(--tl-sys-color-outline-variant);">
-                <button class="tl-btn tl-btn--primary" disabled>Disabled State</button>
-                <button class="tl-btn tl-btn--primary is-loading">Loading</button>
-                <button class="tl-btn tl-btn--primary">
+                <button class="tl-btn tl-btn--primary tl-btn--md" disabled>Disabled State</button>
+                <button class="tl-btn tl-btn--primary tl-btn--md is-loading">Loading</button>
+                <button class="tl-btn tl-btn--primary tl-btn--md">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   Leading Icon
                 </button>
-                <button class="tl-btn tl-btn--secondary">
+                <button class="tl-btn tl-btn--secondary tl-btn--md">
                   Trailing Icon
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>

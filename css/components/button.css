@@ -12,7 +12,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--tl-comp-button-gap);
+  height: var(--tl-comp-button-height-md);
+  padding: 0 var(--tl-comp-button-padding-x-md);
   font-family: var(--tl-comp-button-font-family);
+  font-size: var(--tl-sys-typescale-body-medium-size);
   font-weight: 600;
   border-radius: var(--tl-comp-button-radius);
   text-decoration: none;
