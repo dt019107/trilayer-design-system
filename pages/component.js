@@ -829,29 +829,32 @@ if (typeof window !== "undefined") {
   window.__openSpecimenDialog = function() {
     const overlay = document.getElementById("specimen-dialog-overlay");
     if (!overlay) return;
-    overlay.classList.add("is-open");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    const closeBtn = overlay.querySelector("[data-dialog-close]");
-    if (closeBtn) setTimeout(() => closeBtn.focus(), 50);
-
-    const onKey = (e) => {
-      if (e.key === "Escape") {
-        window.__closeSpecimenDialog();
-        window.removeEventListener("keydown", onKey);
-      }
-    };
-    window.addEventListener("keydown", onKey);
+    if (!overlay.__dialogInstance && typeof window.Dialog === "function") {
+      overlay.__dialogInstance = new window.Dialog("specimen-dialog-overlay");
+    }
+    if (overlay.__dialogInstance) {
+      overlay.__dialogInstance.open(document.getElementById("specimen-dialog-trigger"));
+    } else {
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      const closeBtn = overlay.querySelector("[data-dialog-close]");
+      if (closeBtn) setTimeout(() => closeBtn.focus(), 50);
+    }
   };
 
   window.__closeSpecimenDialog = function() {
     const overlay = document.getElementById("specimen-dialog-overlay");
     if (!overlay) return;
-    overlay.classList.remove("is-open");
-    overlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    const trigger = document.getElementById("specimen-dialog-trigger");
-    if (trigger) trigger.focus();
+    if (overlay.__dialogInstance) {
+      overlay.__dialogInstance.close();
+    } else {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      const trigger = document.getElementById("specimen-dialog-trigger");
+      if (trigger) trigger.focus();
+    }
   };
 
   window.__toggleSpecimenAccordion = function(trigger) {

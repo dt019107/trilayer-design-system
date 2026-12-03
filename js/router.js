@@ -375,7 +375,7 @@ export class Router {
             <div style="background: var(--tl-sys-color-surface-container-high); border: 1px solid var(--tl-sys-color-outline); border-radius: var(--tl-sys-shape-control); padding: 12px; margin-top: 4px;">
               <div style="font-size: var(--tl-sys-typescale-body-small-size); font-weight: 600; color: var(--tl-sys-color-on-surface); margin-bottom: 8px;">Token resolution chain</div>
               <div style="font-family: var(--tl-sys-font-family-code); font-size: 12px; display: flex; flex-direction: column; gap: 6px;">
-                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 1 Primitive:</span><span style="color: var(--tl-sys-color-on-surface);">--tl-ref-color-indigo-600</span></div>
+                <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 1 Primitive:</span><span style="color: var(--tl-sys-color-on-surface);">--tl-ref-indigo-600</span></div>
                 <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 2 Semantic:</span><span style="color: var(--tl-sys-color-on-surface);">--tl-sys-color-primary</span></div>
                 <div style="display: flex; align-items: center; justify-content: space-between;"><span style="color: var(--tl-sys-color-on-surface-variant);">Layer 3 Component:</span><span style="color: var(--tl-sys-color-link);">--tl-comp-button-primary-bg</span></div>
               </div>
@@ -817,8 +817,8 @@ export class Router {
 
               <div class="tl-form-group">
                 <label class="tl-label" for="demo-input-err">Email Address <span class="tl-label-required">*</span></label>
-                <input type="email" id="demo-input-err" class="tl-input tl-input--error" value="invalid-email" aria-invalid="true">
-                <span class="tl-helper-text tl-helper-text--error">
+                <input type="email" id="demo-input-err" class="tl-input is-error" value="invalid-email" aria-invalid="true" aria-describedby="demo-input-err-msg">
+                <span id="demo-input-err-msg" class="tl-helper-text tl-helper-text--error">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                   Please enter a valid email address
                 </span>
@@ -830,8 +830,7 @@ export class Router {
                   <span>Remember preferences</span>
                 </label>
                 <label class="tl-switch-label">
-                  <input type="checkbox" class="tl-switch-input" checked>
-                  <span class="tl-switch-track"><span class="tl-switch-thumb"></span></span>
+                  <input type="checkbox" class="tl-switch-input" role="switch" aria-checked="true" checked onchange="this.setAttribute('aria-checked', this.checked)">
                   <span>Enable push notifications</span>
                 </label>
               </div>
@@ -865,7 +864,7 @@ export class Router {
               </div>
 
               <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--tl-sys-color-outline-variant);">
-                <button class="tl-chip tl-chip--selected">
+                <button class="tl-chip is-active" aria-pressed="true">
                   <span>Design Tokens</span> &check;
                 </button>
                 <button class="tl-chip">

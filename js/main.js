@@ -10,10 +10,17 @@ import { ColorEngine } from "./color-engine.js";
 import { CommandPalette } from "./search.js";
 import { TableOfContents } from "./toc.js";
 import { Toast } from "./components/feedback.js";
+import { Dialog } from "./components/dialog.js";
+import { Tabs } from "./components/tabs.js";
+import { Accordion, Dropdown } from "./components/accordion.js";
 import { copyToClipboard } from "./utils/copy-code.js";
 
-// Make global utilities available
+// Make global utilities and component controllers available
 window.Toast = Toast;
+window.Dialog = Dialog;
+window.Tabs = Tabs;
+window.Accordion = Accordion;
+window.Dropdown = Dropdown;
 window.copyToClipboard = copyToClipboard;
 
 // Global Theme Seed Switcher for Hero & Playgrounds
@@ -45,6 +52,8 @@ window.__onResetTheme = function() {
     ColorEngine.resetToDefault();
     const picker = document.getElementById("hero-color-picker");
     if (picker) picker.value = "#5B5BD6";
+    const contrastBadge = document.getElementById("hero-contrast-ratio");
+    if (contrastBadge) contrastBadge.textContent = "7.2:1 AAA";
     Toast.show({ message: "Reset to default Indigo brand theme", type: "info" });
   } catch (err) {
     console.error("Failed to reset theme:", err);
