@@ -41,20 +41,7 @@ export class NavigationController {
   renderSidebar() {
     if (!this.navContent) return;
 
-    let html = `
-      <div class="tl-sidebar-filter-wrapper">
-        <div class="tl-sidebar-filter-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="tl-sidebar-filter-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="tl-sidebar-filter" class="tl-sidebar-filter-input" placeholder="Filter menu items..." aria-label="Filter navigation items">
-          <button id="tl-sidebar-filter-clear" class="tl-sidebar-filter-clear" aria-label="Clear filter" style="display: none;">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-      </div>
-      <div id="tl-sidebar-no-results" style="display: none; padding: 16px 8px; font-size: 13px; color: var(--tl-sys-color-on-surface-muted); text-align: center;">
-        No items matching filter
-      </div>
-    `;
+    let html = "";
 
     navigation.forEach((section, index) => {
       const icon = sectionIcons[section.title] || "";
@@ -112,57 +99,6 @@ export class NavigationController {
     });
 
     this.navContent.innerHTML = html;
-    this.bindFilterEvents();
-  }
-
-  /**
-   * Filter sidebar items live on keystroke
-   */
-  bindFilterEvents() {
-    const input = document.getElementById("tl-sidebar-filter");
-    const clearBtn = document.getElementById("tl-sidebar-filter-clear");
-    const noResults = document.getElementById("tl-sidebar-no-results");
-    if (!input) return;
-
-    input.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      if (clearBtn) clearBtn.style.display = q ? "flex" : "none";
-
-      let totalVisible = 0;
-      document.querySelectorAll(".tl-nav-group").forEach(group => {
-        let groupHasMatch = false;
-        group.querySelectorAll(".tl-nav-item").forEach(item => {
-          const title = item.getAttribute("data-title") || "";
-          const match = title.includes(q);
-          item.style.display = match ? "block" : "none";
-          if (match) groupHasMatch = true;
-        });
-
-        group.style.display = groupHasMatch ? "flex" : "none";
-        if (groupHasMatch) {
-          totalVisible++;
-          if (q) group.classList.remove("is-collapsed");
-        }
-      });
-
-      if (noResults) noResults.style.display = (totalVisible === 0 && q) ? "block" : "none";
-    });
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        input.value = "";
-        input.dispatchEvent(new Event("input"));
-        input.focus();
-      });
-    }
-
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        input.value = "";
-        input.dispatchEvent(new Event("input"));
-        input.blur();
-      }
-    });
   }
 
   /**

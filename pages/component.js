@@ -319,7 +319,7 @@ function renderLiveSpecimen(id) {
       return `
         <label class="tl-switch-label" for="specimen-switch">
           <input type="checkbox" id="specimen-switch" class="tl-switch-input" role="switch" aria-checked="true" checked onchange="this.setAttribute('aria-checked', this.checked)">
-          <span>Dark mode synchronizer</span>
+          <span>Auto-sync design tokens</span>
         </label>
       `;
     case "card":
